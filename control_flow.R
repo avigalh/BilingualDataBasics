@@ -140,7 +140,7 @@ order(likert) # the indices that would sort the vector
 
 # sometimes code fails unexpectedly (e.g. a website is down, or a model doesn't converge)
 # tryCatch() lets you handle errors without stopping the whole program
-invalid_poisson_data <- data.frame(x = 1:3, y = c(1, 2, -1)) # Poisson regression can't handle negative counts
+invalid_poisson_data <- data.frame(x = 1:2, y = c(1, 2)) # Poisson regression can't handle negative counts
 poisson_model <- tryCatch(
   glm(y ~ x, data = invalid_poisson_data, family = poisson()), # try to run this code
   error = \(e) { # if it fails, run this code (e is the error message)
@@ -148,7 +148,13 @@ poisson_model <- tryCatch(
     NULL
   }
 )
-poisson_model # NULL, because the model failed
+
+poisson_model_short <- try(
+  glm(y ~ x, data = invalid_poisson_data, family = poisson()), # try to run this code
+)
+
+poisson_model
+poisson_model_short # NULL, because the model failed
   # try() is a simpler version of tryCatch() that just keeps going after an error
 
 # you can raise your own errors when something is wrong

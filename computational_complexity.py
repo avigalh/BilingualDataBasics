@@ -11,7 +11,7 @@ def add_up(n):
     return total
 
 
-import time # comes with Python
+ import time # comes with Python
 start = time.perf_counter() # the current time in seconds (from an arbitrary starting point)
 add_up(1_000_000)
 time.perf_counter() - start # how long did that take?

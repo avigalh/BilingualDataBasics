@@ -32,9 +32,9 @@ NA_integer_ # missing value for integers
 
 # True/False values are called "logical" in R, and "bool" in Python
 default_logical <- logical()
-TRUE
-FALSE
-NA_logical_
+TRUE & FALSE
+FALSE #possible to write only T/F
+NA
 
 # Text values are called "character" in R, and "str" in Python
 default_character <- character()
@@ -80,7 +80,8 @@ NULL
 # a vector can only contain one atomic type of data (numeric, integer, logical, character, or complex). In fact, a single number, string, etc. is a vector of length 1.
 # (Python has no single-type sequence like this)
 default_vector <- vector()
-twoone <- c(2,1) # 'c' stands for "combine" or "concatenate"
+twoone <- c(2,1)# 'c' stands for "combine" or "concatenate"
+length(twoone)
 c('A','B')
 c(A=TRUE, B=FALSE) # you can name the elements of a vector
 
@@ -100,7 +101,7 @@ named_list <- list(A=c(TRUE,TRUE)) # you can name the elements of a list
   # indexing lists
   mixed_list[1] # first element of the list (list of length 1)
   mixed_list[[1]] # first element of the list (just the element itself)
-  mixed_list[[1]][2] # second element of the first element of the list
+  mixed_list[[2]][1] # second element of the first element of the list
   named_list[["A"]] # the value of A
   named_list$A # also the value of A
 
@@ -217,7 +218,7 @@ fct_lump_min(alphabet_factor, 2) # lump the least frequent levels into a single 
 
 # a date+time is called "POSIXct" in R, and a "datetime" in Python
 library(lubridate) # for advanced date-time manipulation in R (included in tidyverse)
-birthtime <- ymd_hms("1990-01-01 12:00:00") # January 1, 1990 at noon
+birthtime <- ymd_hms("2001-09-01 12:00:00") # January 1, 1990 at noon
 date(birthtime) # the date part of the date-time
 # R has no built-in time-only type (use the hms package if needed)
 year(birthtime) # the year (an integer)
@@ -236,3 +237,41 @@ age <- difftime(now(), birthtime, units="days") # the difference between two dat
 age <- as.period(age) # convert the difftime to a "period" object (from the lubridate package)
 day(age) / 365.25 # convert the period to years (approximately)
   # for more, see the lubridate cheatsheet: https://rstudio.github.io/cheatsheets/html/lubridate.html
+years<- 4
+days_ina_year<- 365
+hours_in_day<- 24
+minutes_in_hour<- 60
+seconds_in_minute<- 60
+number<- (years*days_ina_year*hours_in_day*minutes_in_hour*seconds_in_minute)
+
+print(number)
+str_replace_all(number, "0", "O")
+
+check_is_numeric <- function(years) {
+  if (!is.numeric(years)) {
+    stop("years must be numeric: ", years)
+  }
+  years
+}
+
+check_is_numeric("2")
+
+output_wanting <- function(string, prefix = "") {
+  # Convert a string from snake_case to Title Case
+  #
+  # Parameters:
+  #   string: a string in snake_case
+  #   prefix: an optional prefix to prepend to the output (default is "")
+  #
+  # Returns:
+  #   The converted string.
+  # (Note: R functions don't have built-in documentation unless they are in a package)
+  string <- stringr::str_replace_all(string, "_", " ")
+  string <- stringr::str_to_title(string)
+  string <- paste0(prefix, string)
+  string # no need for return(): R assumes the last line is the output
+}
+
+output_wanting(number, prefix = "Number of seconds in 4 years: ")
+
+

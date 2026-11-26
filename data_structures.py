@@ -32,7 +32,7 @@ int('nan') # missing value for integers
 
 # True/False values are called "bool" in Python, and "logical" in R
 default_bool = bool()
-True
+True and False
 False
     # Python has no dedicated missing value for booleans
 
@@ -43,6 +43,7 @@ default_str = str()
 multiline_string = """This is a string
 that spans multiple lines"""
     # Python has no dedicated missing value for strings
+    #thats why its neccesery to do: "*3 (""")
 
 # String manipulation
 multiline_string + "\nhere is another line" # concatenate
@@ -50,7 +51,7 @@ f"I am {age} years old" # f-strings are one of many ways to dynamically format s
 # base Python has powerful string manipulation - no need for libraries like stringr in R
 "hi " * 3 # repeat a string
 "span" in multiline_string # check if a string is in another string
-multiline_string[0:4] # a slice of the string, from index 0 to 3
+multiline_string[0:4] # a slice of the string, from index 0 to 3 (0 equals to the first character)
 multiline_string.title() # convert to title case
 multiline_string.lower() # convert to lowercase
 multiline_string.replace("string", "text") # replace a substring with another substring
@@ -99,7 +100,7 @@ integer_list[-6::2] # from the 6th element from the end to the end, stepping by 
 'B' in mixed_list # check if 'B' is in the list
 'C' not in mixed_list # check if 'C' is not in the list
 mixed_list + ['D', 'E'] # concatenate two lists
-mixed_tuple.count(2) # count the number of times 2 appears in the tuple
+mixed_tuple.count((2,1)) # count the number of times 2 appears in the tuple
 
 # unpacking lists and tuples
 a, b = mixed_tuple # unpack the tuple into two variables
@@ -132,7 +133,7 @@ my_dict.get("D", "other") # get the value of D, or return "other" if A is not in
 
 # a dictionary without values is called a "set" in Python
 default_set = set()
-my_set = {1, 2, 3}
+my_set = {1, 2, 3, 1}
 my_set.add(4) # add 4 to the set
 my_set.remove(2) # remove 2 from the set
 my_set.union({5, 6}) # return a new set that is the union of my_set and {5, 6}

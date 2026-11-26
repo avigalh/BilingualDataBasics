@@ -30,6 +30,7 @@ def snake_to_title(string, prefix = ""):
     string = string.title()
     string = prefix + string
     return string # Python requires an explicit return statement
+    
 
 snake_to_title("my_variable")
 snake_to_title("my_variable", prefix = "A: ")
@@ -42,7 +43,7 @@ snake_to_title("my_variable", "A: ") # no need to name the arguments if you prov
 # this is useful for passing arguments to other functions.
 # One (*) is for positional arguments, two (**) for named arguments.
 def snake_to_bold_title(string, **kwargs):
-    string = snake_to_title(string, **kwargs)
+    string = snake_to_title(string, **kwargs) #it can be any thing instead of kwargs
     string = "**" + string + "**"
     return string
 
